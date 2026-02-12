@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAEC Elite - Premium Exam Success</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Outfit (Modern Headings) & Plus Jakarta Sans (Clean Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#4ADE80',
+                            DEFAULT: '#22c55e', // Vibrant Green
+                            dark: '#14532d',
+                            accent: '#FACC15', // Gold
+                        },
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations & Glassmorphism */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+        }
+
+        /* Floating Button Animation */
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            animation: pulsate 2s ease-out infinite;
+            border: 3px solid #22c55e;
+            opacity: 0;
+        }
+
+        @keyframes pulsate {
+            0% { transform: scale(0.1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="showPage('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-green-200">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <span class="ml-3 font-heading font-bold text-2xl tracking-tight text-slate-900">WAEC<span class="text-green-600">Elite</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="showPage('home')" class="text-slate-600 hover:text-green-600 font-semibold transition text-sm uppercase tracking-wide">Home</a>
+                    <a href="#" onclick="showPage('pricing')" class="text-slate-600 hover:text-green-600 font-semibold transition text-sm uppercase tracking-wide">Packages</a>
+                    <a href="https://chat.whatsapp.com/KfQyXweC3POCqKWOwHdHI3?mode=gi_t" target="_blank" class="group relative inline-flex items-center justify-center px-6 py-2.5 overflow-hidden font-bold text-white transition-all duration-300 bg-green-600 rounded-full hover:bg-green-700 hover:shadow-lg hover:shadow-green-300/50 focus:outline-none ring-offset-2 focus:ring-2 ring-green-400">
+                        <span class="mr-2"><i class="fa-brands fa-whatsapp"></i></span>
+                        Join Group
+                        <div class="absolute inset-0 h-full w-full scale-0 rounded-full transition-all duration-300 group-hover:scale-100 group-hover:bg-white/10"></div>
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-slate-600 hover:text-slate-900 p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-4 pb-6 space-y-3">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-green-50 hover:text-green-700 transition">Home</a>
+                <a href="#" onclick="showPage('pricing'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-green-50 hover:text-green-700 transition">VIP Packages</a>
+                <a href="https://chat.whatsapp.com/KfQyXweC3POCqKWOwHdHI3?mode=gi_t" target="_blank" class="block px-4 py-3 rounded-xl text-base font-bold text-white bg-green-600 shadow-md text-center">Join Group Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow pt-20">
+        
+        <!-- ================= HOME SECTION ================= -->
+        <section id="home" class="page-section">
+            
+            <!-- Hero Section -->
+            <div class="relative bg-dark-900 overflow-hidden min-h-[90vh] flex items-center">
+                <!-- Background Image & Overlay -->
+                <div class="absolute inset-0">
+                    <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900/60"></div>
+                    <!-- Decorative blobs -->
+                    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-green-500 opacity-20 blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-teal-500 opacity-20 blur-3xl"></div>
+                </div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in-up">
+                        <div class="inline-flex items-center px-4 py-2 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-sm font-semibold mb-6 backdrop-blur-sm">
+                            <span class="flex h-2 w-2 rounded-full bg-green-400 mr-2 animate-pulse"></span>
+                            2024 Exam Runs Now Active
+                        </div>
+                        <h1 class="text-5xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6">
+                            Secure Your <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-300">A1 Parallels</span>
+                        </h1>
+                        <p class="text-lg text-slate-300 mb-8 max-w-lg leading-relaxed">
+                            Don't gamble with your future. Get verified answers, midnight drops, and direct support. Join the elite students securing their admission today.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="https://chat.whatsapp.com/KfQyXweC3POCqKWOwHdHI3?mode=gi_t" target="_blank" class="px-8 py-4 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-lg shadow-lg shadow-green-500/30 transition transform hover:-translate-y-1 text-center">
+                                Join VIP Group
+                            </a>
+                            <a href="#" onclick="showPage('pricing')" class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-lg backdrop-blur-md transition transform hover:-translate-y-1 text-center">
+                                View Prices
+                            </a>
+                        </div>
+                        
+                        <!-- Trust Indicators -->
+                        <div class="mt-10 flex items-center gap-6 text-slate-400 text-sm">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-check-circle text-green-400"></i> Verified
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-yellow-400"></i> Instant Delivery
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved text-blue-400"></i> 100% Legit
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Visual/Card -->
+                    <div class="hidden lg:block relative fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-green-500 to-teal-500 rounded-2xl transform rotate-3 opacity-20 blur-lg"></div>
+                        <div class="relative bg-slate-800 border border-slate-700 rounded-2xl p-8 shadow-2xl">
+                            <div class="flex items-center justify-between mb-6 border-b border-slate-700 pb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                        <i class="fa-brands fa-whatsapp text-green-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-bold">WAEC VIP GROUP</h3>
+                                        <p class="text-green-400 text-xs">● Online & Active</p>
+                                    </div>
+                                </div>
+                                <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-bold">350+ Members</span>
+                            </div>
+                            <!-- Mock Chat -->
+                            <div class="space-y-4">
+                                <div class="bg-slate-700/50 p-3 rounded-lg rounded-tl-none max-w-[80%]">
+                                    <p class="text-slate-300 text-sm">Mathematics Theory just dropped! Check pinned messages.</p>
+                                    <span class="text-slate-500 text-xs block mt-1">Admin • 11:45 PM</span>
+                                </div>
+                                <div class="bg-green-900/30 border border-green-500/20 p-3 rounded-lg rounded-tl-none max-w-[80%]">
+                                    <p class="text-green-100 text-sm font-semibold">Biology Practical Answers uploaded. 100% Confirmed.</p>
+                                    <span class="text-green-400/60 text-xs block mt-1">Admin • 04:30 AM</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-700">
+                                <a href="https://chat.whatsapp.com/KfQyXweC3POCqKWOwHdHI3?mode=gi_t" class="block w-full py-3 bg-green-600 hover:bg-green-500 text-white text-center rounded-lg font-bold transition">
+                                    Access Group Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="py-24 bg-white relative">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-green-600 font-bold tracking-wide uppercase text-sm mb-3">Why Choose Us</h2>
+                        <h3 class="text-4xl font-heading font-bold text-slate-900 mb-4">We Don't Just Guess, <br>We Deliver Results.</h3>
+                        <p class="text-slate-600 text-lg">Our network provides authentic questions hours before the exam starts.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Feature 1 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 transition duration-300 hover:shadow-xl hover:-translate-y-2 border border-slate-100">
+                            <div class="w-14 h-14 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3">Midnight Delivery</h4>
+                            <p class="text-slate-600">Sleep with peace of mind. Answers are sent directly to your phone 4-6 hours before the exam begins.</p>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 transition duration-300 hover:shadow-xl hover:-translate-y-2 border border-slate-100">
+                            <div class="w-14 h-14 rounded-xl bg-green-100 text-green-600 flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-check-double"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3">Verified Sources</h4>
+                            <p class="text-slate-600">Answers are solved by senior examiners and verified by our team. No errors, just straight A's.</p>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 transition duration-300 hover:shadow-xl hover:-translate-y-2 border border-slate-100">
+                            <div class="w-14 h-14 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-6">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 mb-3">100% Confidential</h4>
+                            <p class="text-slate-600">Your identity is safe. We use encrypted WhatsApp channels to ensure your privacy is never compromised.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRICING SECTION ================= -->
+        <section id="pricing" class="page-section hidden">
+            <div class="bg-dark-900 min-h-screen py-20 relative">
+                <!-- Background decorations -->
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+                    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-green-600/10 rounded-full blur-3xl"></div>
+                    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-teal-600/10 rounded-full blur-3xl"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl md:text-5xl font-heading font-extrabold text-white mb-6">
+                            Choose Your <span class="text-gradient">Success Plan</span>
+                        </h2>
+                        <p class="text-xl text-slate-400 max-w-2xl mx-auto">
+                            Select a package below. Clicking "Pay Now" connects you directly with our WhatsApp agent for payment and activation.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        
+                        <!-- Single Subject -->
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 flex flex-col hover:border-slate-500 transition duration-300">
+                            <div class="mb-4">
+                                <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Starter</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Per Subject</h3>
+                            <div class="flex items-baseline mb-6">
+                                <span class="text-4xl font-extrabold text-white">₦1,000</span>
+                                <span class="text-slate-400 ml-2">/ subject</span>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-8">Ideal for students who only need help with difficult subjects like Math or English.</p>
+                            
+                            <ul class="space-y-4 mb-8 flex-1">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Obj & Theory Answers</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Midnight Delivery</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Direct WhatsApp DM</span>
+                                </li>
+                            </ul>
+                            
+                            <a href="https://wa.me/qr/ZFIZPWCQKY7ZG1?text=Hello%20Admin,%20I%20want%20to%20pay%20for%20a%20SINGLE%20subject" target="_blank" class="block w-full py-4 rounded-xl border border-green-600 text-green-500 font-bold text-center hover:bg-green-600 hover:text-white transition duration-300">
+                                Pay Now
+                            </a>
+                        </div>
+
+                        <!-- All Subjects (VIP) -->
+                        <div class="relative bg-slate-800 border-2 border-green-500 rounded-2xl p-8 flex flex-col transform md:-translate-y-4 shadow-2xl shadow-green-900/50">
+                            <div class="absolute top-0 right-0 bg-green-500 text-white text-xs font-bold px-4 py-1 rounded-bl-xl rounded-tr-lg uppercase">
+                                Most Popular
+                            </div>
+                            <div class="mb-4">
+                                <span class="gold-gradient text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">VIP Access</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">All Subjects</h3>
+                            <div class="flex items-baseline mb-6">
+                                <span class="text-5xl font-extrabold text-white">₦15,000</span>
+                                <span class="text-slate-400 ml-2">/ complete</span>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-8">The complete package. Sit back and relax while we handle all 9 subjects for you.</p>
+                            
+                            <ul class="space-y-4 mb-8 flex-1">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-circle-check text-yellow-400 mt-1 mr-3"></i>
+                                    <span class="text-white font-medium text-sm">All 9 Subjects Included</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Practicals Included</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Priority VIP Group</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">24/7 Agent Support</span>
+                                </li>
+                            </ul>
+                            
+                            <a href="https://wa.me/qr/ZFIZPWCQKY7ZG1?text=Hello%20Admin,%20I%20want%20to%20pay%20for%20ALL%20SUBJECTS%20package" target="_blank" class="block w-full py-4 rounded-xl bg-gradient-to-r from-green-600 to-teal-600 text-white font-bold text-center hover:shadow-lg hover:shadow-green-500/40 transition duration-300 transform hover:scale-105">
+                                Pay Now
+                            </a>
+                        </div>
+
+                        <!-- School/Center -->
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 flex flex-col hover:border-slate-500 transition duration-300">
+                            <div class="mb-4">
+                                <span class="bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Business</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white mb-2">School Runs</h3>
+                            <div class="flex items-baseline mb-6">
+                                <span class="text-3xl font-bold text-white">Negotiable</span>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-8">For tutorial centers and school owners who need bulk answers for students.</p>
+                            
+                            <ul class="space-y-4 mb-8 flex-1">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Bulk PDF Distribution</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Printable Formats</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-300 text-sm">Dedicated Account Manager</span>
+                                </li>
+                            </ul>
+                            
+                            <a href="https://wa.me/qr/ZFIZPWCQKY7ZG1?text=Hello%20Admin,%20I%20want%20to%20negotiate%20for%20Center/School%20Runs" target="_blank" class="block w-full py-4 rounded-xl bg-slate-700 text-white font-bold text-center hover:bg-slate-600 transition duration-300">
+                                Chat Agent
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-graduation-cap text-green-600 text-2xl"></i>
+                        <span class="font-heading font-bold text-2xl text-slate-900">WAEC<span class="text-green-600">Elite</span></span>
+                    </div>
+                    <p class="text-slate-500 max-w-sm">
+                        The #1 most trusted examination support platform. We have helped over 5,000 students secure admission with flying colors.
+                    </p>
+                </div>
+                <div class="flex justify-start md:justify-end items-start">
+                    <div class="text-left md:text-right">
+                        <h4 class="font-bold text-slate-900 mb-4">Quick Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" onclick="showPage('home')" class="text-slate-500 hover:text-green-600 transition">Home</a></li>
+                            <li><a href="#" onclick="showPage('pricing')" class="text-slate-500 hover:text-green-600 transition">Packages</a></li>
+                            <li><a href="https://chat.whatsapp.com/KfQyXweC3POCqKWOwHdHI3?mode=gi_t" class="text-slate-500 hover:text-green-600 transition">Group Link</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
+                <p>&copy; 2024 WAEC Elite. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Premium Exam Support Services</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Support Button (Pulsing) -->
+    <div class="fixed bottom-8 right-8 z-50 group">
+        <div class="pulse-ring"></div>
+        <a href="https://wa.me/qr/ZFIZPWCQKY7ZG1" target="_blank" class="relative flex items-center justify-center w-16 h-16 bg-green-500 rounded-full shadow-2xl hover:bg-green-600 transition-all transform hover:scale-110">
+            <i class="fa-brands fa-whatsapp text-3xl text-white"></i>
+            <span class="absolute -top-10 right-0 bg-white text-slate-800 text-xs font-bold px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                Chat Support
+            </span>
+            <span class="absolute top-0 right-0 h-4 w-4 rounded-full bg-red-500 border-2 border-white"></span>
+        </a>
+    </div>
+
+    <!-- Logic -->
+    <script>
+        // Simple Router
+        function showPage(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show target section
+            const target = document.getElementById(pageId);
+            if(target) {
+                target.classList.remove('hidden');
+                // Reset scroll
+                window.scrollTo(0, 0);
+            }
+
+            // Update Navbar Style based on page
+            const navbar = document.getElementById('navbar');
+            if (pageId === 'home') {
+                // Keep glass on home
+                navbar.classList.add('glass-nav');
+                navbar.classList.remove('bg-slate-900', 'border-slate-800');
+            } else if (pageId === 'pricing') {
+                // Dark nav for pricing page
+                navbar.classList.remove('glass-nav');
+                navbar.classList.add('bg-slate-900', 'border-b', 'border-slate-800');
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            // Only apply scroll effect if on home page
+            if (!document.getElementById('pricing').classList.contains('hidden')) return;
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
